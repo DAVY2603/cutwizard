@@ -1,0 +1,4 @@
+KENI CutWizard - v144.54
+Nouveau : Sciage > choix "Je cherche une lame / Mon client a deja une lame" en haut de page ; en mode "lame existante", le bloc Lame passe en premier.
+Deploiement : copier le contenu de ce dossier a la racine du depot (remplace appweb/, index.html, en/index.html).
+Correctif : les fenetres de selection et de saisie (matiere, dimensions de piece...) s'affichent au centre de l'ecran au lieu d'etre en bas.
