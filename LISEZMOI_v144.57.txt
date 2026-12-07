@@ -1,0 +1,4 @@
+KENI CutWizard - v144.57
+Deploiement : copier le contenu de ce dossier a la racine du depot (remplace appweb/, index.html, en/index.html).
+Nouveau : Sciage > Profiles + Acier de construction non allie : les lames Challenger sont proposees en premier des que la dimension de lame existe en Challenger (et si la lame n'est pas deconseillee pour la matiere).
+Profiles H/I (64) et U (28) : valeurs du fichier KENI (colonnes A, B, C, D).
