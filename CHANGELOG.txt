@@ -1,3 +1,15 @@
+KENI CutWizard - v144.78
+Bandeau du haut : nouveau logo CutWizard (version fond bleu, pictogrammes metiers et mention CUTTING TOOLS FACTORY BY KENI) a la place du logo KENI + titre texte. Le logo reste cliquable vers keni-sa.com.
+
+KENI CutWizard - v144.77
+Bandeau : retour a la proposition A (dents vertes sur le bord inferieur) ; la proposition B (lame inclinee) est abandonnee.
+
+KENI CutWizard - v144.76
+Bandeau proposition B : logo et titre alignes a gauche (titre 28 px), lame de scie verte inclinee qui traverse le bas du bandeau. (v144.75 = proposition A, dents vertes sur le bord.)
+
+KENI CutWizard - v144.75
+Nouveau bandeau du haut : degrade bleu KENI, logo et titre CutWizard 24 px avec sous-titre, bord inferieur en dents de lame vertes.
+
 KENI CutWizard - v144.74
 Menu Matiere : permutation des categories 'Acier de construction' et 'Acier Non allie (Traitement Thermique)' (les matieres suivent leur nouvelle categorie ; priorite Challenger sur profiles rattachee a 'Acier de construction').
 
