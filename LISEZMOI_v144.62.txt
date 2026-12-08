@@ -1,0 +1,3 @@
+KENI CutWizard - v144.62
+Deploiement : copier le contenu de ce dossier a la racine du depot. Supprimer l'ancien appweb/static/js/web/index-024ae016....js
+Sciage > Profiles : types et noms de profiles en gras ; liste compacte avec bouton "Afficher / Masquer les dimensions" ; ligne "non present dans cette liste ?" placee en bas de liste.
