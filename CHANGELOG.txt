@@ -1,19 +1,11 @@
-KENI CutWizard - modifications depuis la v144.56 (profiles H/I et U)
+KENI CutWizard - v144.70
+Challenger EDGE LOCK uniquement : vitesse de coupe (Vc) x 1,35 et vitesse d'avance (Vf) x 1,40 par rapport aux valeurs Challenger. Autres familles inchangees.
 
-v144.57  Sciage : pour une piece "Profiles" en "Acier de construction non allie",
-         les lames Challenger sont proposees en premier des que la dimension de lame existe.
-v144.58  Profiles H/I et U : un clic sur "Poutrelle H/I" / "Profile U" ouvre un popup
-         (type : HEA, HEB, IPE, IPN / UPN, UPE, puis dimension). Saisie manuelle proposee.
-v144.59  Champ "Profile normalise" supprime ; schema du profile affiche dans les popups.
-v144.60  Liste des profiles : affichage des cotes A, B, C, D.
-v144.61  Ligne "non present dans cette liste ? Cliquer ici pour entrer vos dimensions" en evidence ;
-         cotes au format "A : .. mm - B : .. mm - C : .. mm - D : .. mm".
-v144.62  Types et noms de profiles en gras ; liste compacte avec bouton "Afficher / Masquer les dimensions" ;
-         ligne de saisie manuelle placee en bas de liste.
-v144.63  Sciage uniquement : cadre "Que souhaitez-vous faire ?", barre d'etapes
-         (Matiere, Piece, Lame, Resultats), titres de blocs numerotes, liste "Il reste a renseigner".
-v144.64  Version plus graphique : cases avec icones et degrade, barre d'etapes avec ligne de progression,
-         pastilles numerotees, liste "Il reste a renseigner" en encadre.
-v144.65  Jaune "Miel" (#F5B700) sur les elements recents de Sciage.
+v144.68
+Challenger EDGE LOCK passe en premier pour la coupe des profiles et des tubes, quelle que soit la matiere, des que la dimension de lame et une denture adaptee existent en EDGE LOCK (et si la lame n'est pas deconseillee pour la matiere).
+Pour les profiles en acier de construction non allie, Challenger passe en deuxieme (apres EDGE LOCK) quand les deux sont disponibles.
+Pieces rondes et carrees : inchangees (Challenger puis EDGE LOCK a egalite de note).
 
-Contenu du dossier "site" = site complet (index.html, en/index.html, appweb/, icones, manifest, sitemap...).
+v144.67 Nouvelle famille Challenger EDGE LOCK (7 references).
+v144.66 Gamme Challenger : 28 references (nouvelle denture 34 x 1.1 8/11 et dentures XL).
+v144.57 a v144.65 : profiles H/I et U (popups), parcours Sciage (etapes), jaune Miel.

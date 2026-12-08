@@ -26,12 +26,13 @@ git add -A
 git status --short
 $msg = Join-Path $env:TEMP "cutwizard_commit.txt"
 @"
-CutWizard v144.65
+CutWizard v144.68
 
 - Sciage : Challenger prioritaire pour profiles en acier de construction non allie
 - Profiles H/I et U : popup type puis dimension, schema, cotes A B C D, liste compacte
 - Sciage : choix "Je cherche / J'ai deja une lame", barre d'etapes, liste des champs manquants
 - Jaune Miel (#F5B700) sur les nouveaux elements
+- Gamme Challenger : 28 references (dentures XL) + famille Challenger EDGE LOCK (7 references), prioritaire pour profiles et tubes
 "@ | Set-Content -Path $msg -Encoding ASCII
 git commit -F $msg
 git push origin $Branch
