@@ -12362,6 +12362,24 @@ __d(
         sectionMaterial: "MATI\xc8RE",
         sectionWorkpiece: "PI\xc8CE \xc0 COUPER",
         sectionBlade: "LAME UTILIS\xc9E",
+        kwChooseTitle: "QUE SOUHAITEZ-VOUS FAIRE ?",
+        kwFindDesc: "Je trouve la lame adapt\xe9e \xe0 ma mati\xe8re et \xe0 ma pi\xe8ce",
+        kwOwnDesc: "Je v\xe9rifie sa denture et mes param\xe8tres de coupe",
+        stepMat: "Mati\xe8re",
+        stepPiece: "Pi\xe8ce",
+        stepBlade: "Lame",
+        stepOwnBlade: "Ma lame",
+        stepRes: "R\xe9sultats",
+        kwMissingTitle: "Il reste \xe0 renseigner :",
+        miMat: "Mati\xe8re",
+        miGrade: "Nuance",
+        miShape: "Type de pi\xe8ce",
+        miDims: "Dimensions de la pi\xe8ce",
+        miBladeDim: "Dimensions de la lame",
+        miBladeLen: "Longueur de la lame",
+        miFam: "Gamme de la lame",
+        miTpi: "Denture de la lame",
+        kwSameAbove: "M\xeames informations \xe0 renseigner que ci-dessus.",
         kwModeFind: "Je cherche une lame",
         kwModeOwn: "J'ai d\u00e9j\u00e0 une lame",
         kwFam: "Gamme de la lame",
@@ -12436,7 +12454,10 @@ __d(
         profStdPh: "Choisir un profil\xe9\u2026",
         profStdModalH: "Poutrelles H/I normalis\xe9es",
         profStdModalU: "Profil\xe9s U normalis\xe9s",
-        profCustom: "Saisir manuellement (dimension non trouv\xe9e)\u2026",
+        profCustom: "Profil\xe9 non pr\xe9sent dans cette liste ? Cliquer ici pour entrer vos dimensions.",
+        profShowDims: "Afficher les dimensions",
+        profHideDims: "Masquer les dimensions",
+        profCustomSer: (e) => e + " non pr\xe9sent dans cette liste ? Cliquer ici pour entrer vos dimensions.",
         profSerTitle: "Type de profil\xe9",
         profSerDim: "choisir la dimension",
         profCustomShown: "Dimensions personnalis\xe9es",
@@ -12588,6 +12609,24 @@ __d(
         sectionMaterial: "MATERIAL",
         sectionWorkpiece: "WORKPIECE",
         sectionBlade: "BLADE USED",
+        kwChooseTitle: "WHAT WOULD YOU LIKE TO DO?",
+        kwFindDesc: "Find the blade suited to my material and workpiece",
+        kwOwnDesc: "Check its pitch and my cutting parameters",
+        stepMat: "Material",
+        stepPiece: "Workpiece",
+        stepBlade: "Blade",
+        stepOwnBlade: "My blade",
+        stepRes: "Results",
+        kwMissingTitle: "Still to fill in:",
+        miMat: "Material",
+        miGrade: "Grade",
+        miShape: "Workpiece type",
+        miDims: "Workpiece dimensions",
+        miBladeDim: "Blade dimensions",
+        miBladeLen: "Blade length",
+        miFam: "Blade range",
+        miTpi: "Blade pitch (TPI)",
+        kwSameAbove: "Same information to fill in as above.",
         kwModeFind: "I'm looking for a blade",
         kwModeOwn: "I already have a blade",
         kwFam: "Blade range",
@@ -12662,7 +12701,10 @@ __d(
         profStdPh: "Choose a section\u2026",
         profStdModalH: "Standard H/I beams",
         profStdModalU: "Standard U channels",
-        profCustom: "Enter manually (size not listed)\u2026",
+        profCustom: "Section not in this list? Click here to enter your dimensions.",
+        profShowDims: "Show dimensions",
+        profHideDims: "Hide dimensions",
+        profCustomSer: (e) => e + " not in this list? Click here to enter your dimensions.",
         profSerTitle: "Section type",
         profSerDim: "choose the size",
         profCustomShown: "Custom dimensions",
@@ -12801,16 +12843,25 @@ __d(
           "Indicative values, to be adjusted according to the tool manufacturer's data and machine rigidity. n (rpm) = Vc \xd7 1000 / (\u03c0 \xd7 \xd8).",
       },
     };
-    function be({ title: e, children: i, color: r, textColor: a }) {
+    function be({ title: e, children: i, color: r, textColor: a, step: kwSt, done: kwDn, secRef: kwRf }) {
       return (0, v.jsxs)(A.default, {
-        style: Ee.card,
+        ref: kwRf,
+        style: kwRf ? [Ee.card, { scrollMarginTop: 70 }] : Ee.card,
         children: [
           (0, v.jsx)(A.default, {
-            style: [Ee.sectionBar, { backgroundColor: r || F }],
-            children: (0, v.jsx)(d.default, {
-              style: [Ee.sectionBarText, a && { color: a }],
-              children: e,
-            }),
+            style: [Ee.sectionBar, { backgroundColor: r || F }, kwSt ? { flexDirection: "row", alignItems: "center" } : null],
+            children: kwSt
+              ? [
+                  (0, v.jsx)(A.default, {
+                    style: { width: 26, height: 26, borderRadius: 13, backgroundColor: "#fff", alignItems: "center", justifyContent: "center", marginRight: 10, boxShadow: "0 1px 3px rgba(0,0,0,0.25)" },
+                    children: (0, v.jsx)(d.default, { style: { fontSize: 13, fontWeight: "800", color: kwDn ? F : E }, children: kwDn ? "\u2713" : String(kwSt) }),
+                  }, "b"),
+                  (0, v.jsx)(d.default, { style: [Ee.sectionBarText, a && { color: a }], children: e }, "t"),
+                ]
+              : (0, v.jsx)(d.default, {
+                  style: [Ee.sectionBarText, a && { color: a }],
+                  children: e,
+                }),
           }),
           (0, v.jsx)(A.default, { style: Ee.sectionBody, children: i }),
         ],
@@ -12847,6 +12898,8 @@ __d(
       onClose: n,
       closeLabel: t,
       header: kwHdr,
+      toggleLabel: kwTgl,
+      onToggle: kwOnTgl,
     }) {
       const { width: o } = (0, M.default)(),
         l = [
@@ -12869,8 +12922,18 @@ __d(
             children: [
               (0, v.jsx)(d.default, { style: Ee.modalTitle, children: i }),
               kwHdr || null,
+              kwTgl
+                ? (0, v.jsx)(f.default, {
+                    onPress: kwOnTgl,
+                    style: { alignSelf: "flex-start", paddingVertical: 6, paddingHorizontal: 4, marginBottom: 4 },
+                    children: (0, v.jsx)(d.default, {
+                      style: { color: E, fontWeight: "700", fontSize: 13, textDecorationLine: "underline" },
+                      children: kwTgl,
+                    }),
+                  })
+                : null,
               (0, v.jsx)(C.default, {
-                data: r,
+                data: r.filter((q) => "__custom" !== q.key),
                 keyExtractor: (e, i) => e.key ?? String(i),
                 style: { maxHeight: 420 },
                 initialNumToRender: 30,
@@ -12878,12 +12941,32 @@ __d(
                   (0, v.jsx)(f.default, {
                     style: Ee.modalRow,
                     onPress: () => a(e),
-                    children: (0, v.jsx)(d.default, {
-                      style: Ee.modalRowText,
-                      children: e.label,
+                    children: (0, v.jsxs)(A.default, {
+                      children: [
+                        (0, v.jsx)(d.default, {
+                          style: e.bold ? [Ee.modalRowText, { fontWeight: "700" }] : Ee.modalRowText,
+                          children: e.label,
+                        }),
+                        e.sub
+                          ? (0, v.jsx)(d.default, {
+                              style: [Ee.modalRowText, { fontSize: 13, color: L, marginTop: 2 }],
+                              children: e.sub,
+                            })
+                          : null,
+                      ],
                     }),
                   }),
               }),
+              r.find((q) => "__custom" === q.key)
+                ? (0, v.jsx)(f.default, {
+                    style: [Ee.modalRow, { backgroundColor: "#fff6d6", borderWidth: 2, borderColor: KW_GOLD, borderRadius: 10, paddingHorizontal: 12, marginTop: 8 }],
+                    onPress: () => a(r.find((q) => "__custom" === q.key)),
+                    children: (0, v.jsx)(d.default, {
+                      style: [Ee.modalRowText, { fontWeight: "700", color: E }],
+                      children: r.find((q) => "__custom" === q.key).label,
+                    }),
+                  })
+                : null,
               (0, v.jsx)(f.default, {
                 style: Ee.modalClose,
                 onPress: n,
@@ -13296,6 +13379,17 @@ __d(
       var b;
     }
     const KW_PROF = { H: [["HEA 220", 210, 220, 7, 11], ["HEA 240", 230, 240, 7.5, 12], ["HEA 260", 250, 260, 7.5, 12.5], ["HEA 280", 270, 280, 8, 13], ["HEA 300", 290, 300, 8.5, 14], ["HEA 320", 310, 300, 9, 15.5], ["HEA 340", 330, 300, 9.5, 16.5], ["HEA 360", 350, 300, 10, 17.5], ["HEA 400", 390, 300, 11, 19], ["HEA 450", 440, 300, 11.5, 21], ["HEA 500", 490, 300, 12, 23], ["HEA 550", 540, 300, 12.5, 24], ["HEA 600", 590, 300, 13, 25], ["HEA 650", 640, 300, 13.5, 26], ["HEA 700", 690, 300, 14.5, 27], ["HEA 800", 790, 300, 15, 28], ["HEA 900", 890, 300, 16, 30], ["HEA 1000", 990, 300, 16.5, 31], ["HEB 220", 220, 220, 9.5, 16], ["HEB 240", 240, 240, 10, 17], ["HEB 260", 260, 260, 10, 17.5], ["HEB 280", 280, 280, 10.5, 18], ["HEB 300", 300, 300, 11, 19], ["HEB 320", 320, 300, 11.5, 20.5], ["HEB 340", 340, 300, 12, 21.5], ["HEB 360", 360, 300, 12.5, 22.5], ["HEB 400", 400, 300, 13.5, 24], ["HEB 450", 450, 300, 14, 26], ["HEB 500", 500, 300, 14.5, 28], ["HEB 550", 550, 300, 15, 29], ["HEB 600", 600, 300, 15.5, 30], ["HEB 650", 650, 300, 16, 31], ["HEB 700", 700, 300, 17, 32], ["HEB 800", 800, 300, 17.5, 33], ["HEB 900", 900, 300, 18.5, 35], ["HEB 1000", 1000, 300, 19, 36], ["IPE 220", 220, 110, 5.9, 9.2], ["IPE 240", 240, 120, 6.2, 9.8], ["IPE 270", 270, 135, 6.6, 10.2], ["IPE 300", 300, 150, 7.1, 10.7], ["IPE 330", 330, 160, 7.5, 11.5], ["IPE 360", 360, 170, 8, 12.7], ["IPE 400", 400, 180, 8.6, 13.5], ["IPE 450", 450, 190, 9.4, 14.6], ["IPE 500", 500, 200, 10.2, 16], ["IPE 550", 550, 210, 11.1, 17.2], ["IPE 600", 600, 220, 12, 19], ["IPN 160", 160, 74, 6.3, 9.5], ["IPN 180", 180, 82, 6.9, 10.4], ["IPN 200", 200, 90, 7.5, 11.3], ["IPN 220", 220, 98, 8.1, 12.2], ["IPN 240", 240, 106, 8.7, 13.1], ["IPN 260", 260, 113, 9.4, 14.1], ["IPN 280", 280, 119, 10.1, 15.2], ["IPN 300", 300, 125, 10.8, 16.2], ["IPN 320", 320, 131, 11.5, 17.3], ["IPN 340", 340, 137, 12.2, 18.3], ["IPN 360", 360, 143, 13, 19.5], ["IPN 380", 380, 149, 13.7, 20.5], ["IPN 400", 400, 155, 14.4, 21.6], ["IPN 450", 450, 170, 16.2, 24.3], ["IPN 500", 500, 185, 18, 27], ["IPN 550", 550, 200, 19, 30], ["IPN 600", 600, 215, 21.6, 32.4]], U: [["UPN 40\u00d720", 40, 20, 5, 5.5], ["UPN 50", 50, 38, 5, 7], ["UPN 50\u00d725", 50, 25, 5, 6], ["UPN 60", 60, 30, 6, 6], ["UPN 65", 65, 42, 5.5, 7.5], ["UPN 160", 160, 65, 7.5, 10.5], ["UPN 180", 180, 70, 8, 11], ["UPN 200", 200, 75, 8.5, 11.5], ["UPN 220", 220, 80, 9, 12.5], ["UPN 240", 240, 85, 9.5, 13], ["UPN 260", 260, 90, 10, 14], ["UPN 280", 280, 95, 10, 15], ["UPN 300", 300, 100, 10, 16], ["UPN 320", 320, 100, 14, 17.5], ["UPN 350", 350, 100, 14, 16], ["UPN 380", 380, 102, 13.5, 16], ["UPN 400", 400, 110, 14, 18], ["UPE 140", 140, 65, 5, 9], ["UPE 160", 160, 70, 5.5, 9.5], ["UPE 180", 180, 75, 5.5, 10.5], ["UPE 200", 200, 80, 6, 11], ["UPE 220", 220, 85, 6.5, 12], ["UPE 240", 240, 90, 7, 12.5], ["UPE 270", 270, 95, 7.5, 13.5], ["UPE 300", 300, 100, 9.5, 15], ["UPE 330", 330, 105, 11, 16], ["UPE 360", 360, 110, 12, 17], ["UPE 400", 400, 115, 13.5, 18]] };
+    const KW_GOLD = "#F5B700";
+    const KW_ICON = (k, c) =>
+        "data:image/svg+xml;base64," +
+        btoa(
+          "<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 24 24' fill='none' stroke='" + c +
+            "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>" +
+            ("find" === k
+              ? "<circle cx='10.5' cy='10.5' r='6.5'/><path d='M15.5 15.5L21 21'/>"
+              : "<rect x='5' y='4' width='14' height='17' rx='2'/><path d='M9 4V3h6v1'/><path d='M9 13l2.2 2.2L15.5 10.5'/>") +
+            "</svg>",
+        );
     const KW_BIM = Z,
       KW_CARB = U;
     function we() {
@@ -13345,6 +13439,7 @@ __d(
         [ii, ri] = (0, s.useState)(""),
         [ai, ni] = (0, s.useState)(""),
         [kwMode, setKwMode] = (0, s.useState)("find"),
+        kwRefs = (0, s.useRef)({}),
         [kwFam, setKwFam] = (0, s.useState)(""),
         [kwTpi, setKwTpi] = (0, s.useState)(""),
         [kwFamOpen, setKwFamOpen] = (0, s.useState)(!1),
@@ -13352,6 +13447,7 @@ __d(
         [kwProfOpen, setKwProfOpen] = (0, s.useState)(!1),
         [kwSerOpen, setKwSerOpen] = (0, s.useState)(!1),
         [kwSer, setKwSer] = (0, s.useState)(""),
+        [kwShowDims, setKwShowDims] = (0, s.useState)(!1),
         kwOwn = "own" === kwMode,
         ti = () => {
           (Re(""), Ge(""), ze(""), ke(""), We(""));
@@ -13759,9 +13855,93 @@ __d(
                   ["en" === t ? "Feed" : "Avance", Y(ki.avance, t), "mm/min"],
                 ]
               : null;
+      const kwDMat = !(!se || !Ci),
+        kwDPiece = !(!Fe || !Fi),
+        kwDBlade = !!(xi && parseFloat(ai) > 0) && (!kwOwn || !(!kwFam || !kwTpiRow)),
+        kwDRes = kwOwn ? !!(Ti && Ti.own && Ti.own.cand) : !!Ti,
+        kwOrder = kwOwn ? ["blade", "mat", "piece"] : ["mat", "piece", "blade"],
+        kwNum = { mat: kwOrder.indexOf("mat") + 1, piece: kwOrder.indexOf("piece") + 1, blade: kwOrder.indexOf("blade") + 1, res: 4 },
+        kwDone = { mat: kwDMat, piece: kwDPiece, blade: kwDBlade },
+        kwCur = kwOrder.find((q) => !kwDone[q]) || "",
+        kwRef = (q) => (el) => { kwRefs.current[q] = el; },
+        kwScroll = (q) => {
+          const el = kwRefs.current[q];
+          el && el.scrollIntoView && el.scrollIntoView({ behavior: "smooth", block: "start" });
+        },
+        kwMissArr = [];
+      !se ? kwMissArr.push(["mat", l.miMat]) : !Ci && kwMissArr.push(["mat", l.miGrade]);
+      !Fe ? kwMissArr.push(["piece", l.miShape]) : !Fi && kwMissArr.push(["piece", l.miDims]);
+      kwOwn && !kwFam && kwMissArr.push(["blade", l.miFam]);
+      !xi ? kwMissArr.push(["blade", l.miBladeDim]) : !(parseFloat(ai) > 0) && kwMissArr.push(["blade", l.miBladeLen]);
+      kwOwn && kwFam && !kwTpiRow && kwMissArr.push(["blade", l.miTpi]);
+      kwOwn && kwMissArr.sort((a, b) => kwOrder.indexOf(a[0]) - kwOrder.indexOf(b[0]));
+      const kwMissing = kwMissArr.length
+          ? (0, v.jsxs)(A.default, {
+              style: { backgroundColor: "#fff6d6", borderRadius: 12, borderWidth: 1, borderColor: "#f3d98a", padding: 12 },
+              children: [
+                (0, v.jsxs)(A.default, {
+                  style: { flexDirection: "row", alignItems: "center", marginBottom: 4 },
+                  children: [
+                    (0, v.jsx)(A.default, {
+                      style: { width: 22, height: 22, borderRadius: 11, backgroundColor: KW_GOLD, alignItems: "center", justifyContent: "center", marginRight: 8 },
+                      children: (0, v.jsx)(d.default, { style: { fontSize: 13, fontWeight: "800", color: E }, children: "!" }),
+                    }),
+                    (0, v.jsx)(d.default, { style: { fontSize: 14, fontWeight: "800", color: E }, children: l.kwMissingTitle }),
+                  ],
+                }),
+                kwMissArr.map((q, i) =>
+                  (0, v.jsxs)(f.default, {
+                    onPress: () => kwScroll(q[0]),
+                    activeOpacity: 0.8,
+                    style: { marginTop: 6, paddingVertical: 10, paddingHorizontal: 12, backgroundColor: "#fff", borderRadius: 10, borderWidth: 1, borderColor: j, flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
+                    children: [
+                      (0, v.jsx)(d.default, { style: { fontSize: 14, fontWeight: "600", color: E }, children: q[1] }),
+                      (0, v.jsx)(d.default, { style: { fontSize: 20, lineHeight: 20, color: E }, children: "\u203a" }),
+                    ],
+                  }, i),
+                ),
+              ],
+            })
+          : (0, v.jsx)(d.default, { style: Ee.emptyText, children: l.selectToSeeResults }),
+        kwSteps = kwOrder.concat(["res"]),
+        kwLead = (() => { let n = 0; for (const q of kwSteps) { if (!("res" === q ? kwDRes : kwDone[q])) break; n++; } return n; })(),
+        kwStepper = (0, v.jsx)(A.default, {
+          style: { backgroundColor: "#fafbfc", paddingTop: 10, paddingBottom: 8, marginBottom: 10, borderBottomWidth: 1, borderBottomColor: j, position: "sticky", top: 0, zIndex: 20 },
+          children: (0, v.jsxs)(A.default, {
+            children: [
+              (0, v.jsx)(A.default, {
+                style: { position: "absolute", top: 12, left: "12.5%", right: "12.5%", height: 4, borderRadius: 2, backgroundColor: j },
+                children: (0, v.jsx)(A.default, { style: { width: Math.min(kwLead, 3) / 3 * 100 + "%", height: 4, borderRadius: 2, backgroundColor: F } }),
+              }),
+              (0, v.jsx)(A.default, {
+                style: { flexDirection: "row" },
+                children: kwSteps.map((q, i) => {
+                  const dn = "res" === q ? kwDRes : kwDone[q],
+                    cur = q === kwCur;
+                  return (0, v.jsxs)(f.default, {
+                    onPress: () => kwScroll(q),
+                    activeOpacity: 0.8,
+                    style: { flex: 1, alignItems: "center" },
+                    children: [
+                      (0, v.jsx)(A.default, {
+                        style: { width: 28, height: 28, borderRadius: 14, alignItems: "center", justifyContent: "center", backgroundColor: dn ? F : cur ? KW_GOLD : "#fff", borderWidth: dn || cur ? 0 : 2, borderColor: j, boxShadow: cur ? "0 0 0 4px rgba(245,183,0,0.35)" : "none" },
+                        children: (0, v.jsx)(d.default, { style: { fontSize: 13, fontWeight: "800", color: dn ? "#fff" : cur ? E : L }, children: dn ? "\u2713" : String(i + 1) }),
+                      }),
+                      (0, v.jsx)(d.default, {
+                        style: { fontSize: 11, marginTop: 4, textAlign: "center", fontWeight: cur ? "800" : "600", color: dn || cur ? E : L },
+                        children: "res" === q ? l.stepRes : "blade" === q && kwOwn ? l.stepOwnBlade : "mat" === q ? l.stepMat : "piece" === q ? l.stepPiece : l.stepBlade,
+                      }),
+                    ],
+                  }, q);
+                }),
+              }),
+            ],
+          }),
+        });
       const kwBladeSec = (0, v.jsxs)(be, {
                           title: l.sectionBlade,
                           color: F,
+                          step: kwNum.blade, done: kwDBlade, secRef: kwRef("blade"),
                           children: [
                             kwOwn &&
                               (0, v.jsxs)(v.Fragment, {
@@ -14022,17 +14202,64 @@ __d(
                 ],
               }),
               "Sciage" === p &&
-                (0, v.jsx)(A.default, {
-                  style: { marginTop: 10 },
-                  children: (0, v.jsx)(De, {
-                    options: [
-                      { value: "find", label: l.kwModeFind },
-                      { value: "own", label: l.kwModeOwn },
+                (0, v.jsx)(be, {
+                  title: l.kwChooseTitle,
+                  color: E,
+                  children: (0, v.jsxs)(A.default, {
+                    style: { flexDirection: "row", gap: 12 },
+                    children: [
+                      (0, v.jsxs)(f.default, {
+                        activeOpacity: 0.85,
+                        onPress: () => setKwMode("find"),
+                        style: kwMode === "find"
+                          ? { flex: 1, borderRadius: 16, padding: 14, borderWidth: 2, borderColor: E, borderBottomWidth: 4, borderBottomColor: KW_GOLD, backgroundImage: "linear-gradient(145deg, #003254 0%, #00507f 100%)", boxShadow: "0 6px 16px rgba(0,50,84,0.30)" }
+                          : { flex: 1, borderRadius: 16, padding: 14, borderWidth: 2, borderColor: j, backgroundColor: "#fff", boxShadow: "0 1px 3px rgba(0,0,0,0.08)" },
+                        children: [
+                          (0, v.jsxs)(A.default, {
+                            style: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
+                            children: [
+                              (0, v.jsx)(A.default, {
+                                style: { width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center", backgroundColor: kwMode === "find" ? KW_GOLD : "#eaf0f5" },
+                                children: (0, v.jsx)(g.default, { source: { uri: KW_ICON("find", "#003254") }, style: { width: 22, height: 22 }, resizeMode: "contain" }),
+                              }),
+                              (0, v.jsx)(A.default, {
+                                style: { width: 22, height: 22, borderRadius: 11, alignItems: "center", justifyContent: "center", backgroundColor: kwMode === "find" ? F : "transparent", borderWidth: kwMode === "find" ? 0 : 2, borderColor: j },
+                                children: kwMode === "find" ? (0, v.jsx)(d.default, { style: { color: "#fff", fontSize: 12, fontWeight: "800" }, children: "\u2713" }) : null,
+                              }),
+                            ],
+                          }),
+                          (0, v.jsx)(d.default, { style: { fontSize: 15, fontWeight: "800", marginTop: 10, color: kwMode === "find" ? "#fff" : E }, children: l.kwModeFind }),
+                          (0, v.jsx)(d.default, { style: { fontSize: 12, lineHeight: 16, marginTop: 4, color: kwMode === "find" ? "#d6e2ec" : L }, children: l.kwFindDesc }),
+                        ],
+                      }),
+                      (0, v.jsxs)(f.default, {
+                        activeOpacity: 0.85,
+                        onPress: () => setKwMode("own"),
+                        style: kwMode === "own"
+                          ? { flex: 1, borderRadius: 16, padding: 14, borderWidth: 2, borderColor: E, borderBottomWidth: 4, borderBottomColor: KW_GOLD, backgroundImage: "linear-gradient(145deg, #003254 0%, #00507f 100%)", boxShadow: "0 6px 16px rgba(0,50,84,0.30)" }
+                          : { flex: 1, borderRadius: 16, padding: 14, borderWidth: 2, borderColor: j, backgroundColor: "#fff", boxShadow: "0 1px 3px rgba(0,0,0,0.08)" },
+                        children: [
+                          (0, v.jsxs)(A.default, {
+                            style: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
+                            children: [
+                              (0, v.jsx)(A.default, {
+                                style: { width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center", backgroundColor: kwMode === "own" ? KW_GOLD : "#eaf0f5" },
+                                children: (0, v.jsx)(g.default, { source: { uri: KW_ICON("own", "#003254") }, style: { width: 22, height: 22 }, resizeMode: "contain" }),
+                              }),
+                              (0, v.jsx)(A.default, {
+                                style: { width: 22, height: 22, borderRadius: 11, alignItems: "center", justifyContent: "center", backgroundColor: kwMode === "own" ? F : "transparent", borderWidth: kwMode === "own" ? 0 : 2, borderColor: j },
+                                children: kwMode === "own" ? (0, v.jsx)(d.default, { style: { color: "#fff", fontSize: 12, fontWeight: "800" }, children: "\u2713" }) : null,
+                              }),
+                            ],
+                          }),
+                          (0, v.jsx)(d.default, { style: { fontSize: 15, fontWeight: "800", marginTop: 10, color: kwMode === "own" ? "#fff" : E }, children: l.kwModeOwn }),
+                          (0, v.jsx)(d.default, { style: { fontSize: 12, lineHeight: 16, marginTop: 4, color: kwMode === "own" ? "#d6e2ec" : L }, children: l.kwOwnDesc }),
+                        ],
+                      }),
                     ],
-                    value: kwMode,
-                    onChange: setKwMode,
                   }),
                 }),
+              "Sciage" === p && kwStepper,
               "Sciage" === p &&
                 (0, v.jsxs)(A.default, {
                   onLayout: (e) => O(e.nativeEvent.layout.y),
@@ -14051,6 +14278,7 @@ __d(
                         (0, v.jsxs)(be, {
                           title: l.sectionMaterial,
                           color: F,
+                          step: kwNum.mat, done: kwDMat, secRef: kwRef("mat"),
                           children: [
                             (0, v.jsxs)(A.default, {
                               onLayout: (e) => w(e.nativeEvent.layout.width),
@@ -14126,6 +14354,7 @@ __d(
                         (0, v.jsxs)(be, {
                           title: l.sectionWorkpiece,
                           color: F,
+                          step: kwNum.piece, done: kwDPiece, secRef: kwRef("piece"),
                           children: [
                             (0, v.jsx)(De, {
                               options: [
@@ -14320,6 +14549,7 @@ __d(
                                 (0, v.jsx)(be, {
                                   title: l.kwResTitle,
                                   color: E,
+                                  step: kwNum.res, done: kwDRes, secRef: kwRef("res"),
                                   children:
                                     Ti && Ti.own && Ti.own.cand
                                       ? (0, v.jsxs)(v.Fragment, {
@@ -14361,10 +14591,7 @@ __d(
                                             }),
                                           ],
                                         })
-                                      : (0, v.jsx)(d.default, {
-                                          style: Ee.emptyText,
-                                          children: !kwFam ? l.kwFamReq : !kwTpiRow ? l.kwTpiReq : l.selectToSeeResults,
-                                        }),
+                                      : kwMissing,
                                 }),
                                 Ti && Ti.own && ("ok" !== Ti.own.verdict || Ti.own.bad)
                                   ? (0, v.jsx)(be, {
@@ -14388,6 +14615,7 @@ __d(
                         (0, v.jsx)(be, {
                           title: l.sectionResultsBim,
                           color: E,
+                          step: kwNum.res, done: kwDRes, secRef: kwRef("res"),
                           children: Ti
                             ? (0, v.jsxs)(v.Fragment, {
                                 children: [
@@ -14420,10 +14648,7 @@ __d(
                                   }),
                                 ],
                               })
-                            : (0, v.jsx)(d.default, {
-                                style: Ee.emptyText,
-                                children: l.selectToSeeResults,
-                              }),
+                            : kwMissing,
                         }),
                         "Tube" !== Fe &&
                           "Profile" !== Fe &&
@@ -14456,7 +14681,7 @@ __d(
                                 })
                               : (0, v.jsx)(d.default, {
                                   style: Ee.emptyText,
-                                  children: l.selectToSeeResults,
+                                  children: l.kwSameAbove,
                                 }),
                           }),
                           ],
@@ -15079,7 +15304,7 @@ __d(
             header: (0, v.jsx)(ve, { forme: "Profile", profileSubType: Oe, dim1: 0, dim2: 0, t: l }),
             title: l.profSerTitle,
             options: [{ key: "__custom", label: l.profCustom }].concat(
-              kwSerList.map((q) => ({ key: q, label: q })),
+              kwSerList.map((q) => ({ key: q, label: q, bold: !0 })),
             ),
             onSelect: (q) => {
               if ("__custom" === q.key) {
@@ -15093,13 +15318,18 @@ __d(
           }),
           (0, v.jsx)(he, {
             visible: kwProfOpen,
+            toggleLabel: kwShowDims ? l.profHideDims : l.profShowDims,
+            onToggle: () => setKwShowDims(!kwShowDims),
             header: (0, v.jsx)(ve, { forme: "Profile", profileSubType: Oe, dim1: 0, dim2: 0, t: l }),
-            title: kwSer + " \u2014 " + l.profSerDim + " (mm)",
-            options: [{ key: "__custom", label: l.profCustom }].concat(
+            title: kwSer + " \u2014 " + l.profSerDim,
+            options: [{ key: "__custom", label: l.profCustomSer(kwSer) }].concat(
               kwProfList.map((q, i) => ({
                 key: String(i),
-                label:
-                  q[0] + "  \u2014  A " + q[1] + "   B " + q[2] + "   C " + q[3] + "   D " + q[4],
+                label: q[0],
+                bold: !0,
+                sub: kwShowDims
+                  ? "A\u00a0:\u00a0" + q[1] + "\u00a0mm - B\u00a0:\u00a0" + q[2] + "\u00a0mm - C\u00a0:\u00a0" + q[3] + "\u00a0mm - D\u00a0:\u00a0" + q[4] + "\u00a0mm"
+                  : null,
               })),
             ),
             onSelect: (q) => {
