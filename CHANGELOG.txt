@@ -1,3 +1,12 @@
+KENI CutWizard - v144.81
+Favicon et icones appli : monogramme CW avec trait de coupe oblique (comme le logo) et bande a dents de scie verte en bas.
+
+KENI CutWizard - v144.80
+Favicon et icones appli : monogramme CW (C blanc, W vert) avec bande a dents de scie verte en bas, sur fond bleu KENI.
+
+KENI CutWizard - v144.79
+Nouveau favicon (pictogramme sciage vert sur fond bleu KENI) et nouvelles icones appli : icon-192, icon-512, apple-touch-icon (cinq pictogrammes metiers). Pas de changement de code.
+
 KENI CutWizard - v144.78
 Bandeau du haut : nouveau logo CutWizard (version fond bleu, pictogrammes metiers et mention CUTTING TOOLS FACTORY BY KENI) a la place du logo KENI + titre texte. Le logo reste cliquable vers keni-sa.com.
 
