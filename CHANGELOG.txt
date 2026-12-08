@@ -1,5 +1,7 @@
-KENI CutWizard - v144.70
-Challenger EDGE LOCK uniquement : vitesse de coupe (Vc) x 1,35 et vitesse d'avance (Vf) x 1,40 par rapport aux valeurs Challenger. Autres familles inchangees.
+KENI CutWizard - v144.71
+Logo Challenger EDGE LOCK ajoute sur les cartes de resultats (version noir/blanc inversee pour fond blanc).
+
+v144.70 Challenger EDGE LOCK uniquement : Vc x 1,35 et Vf x 1,40.
 
 v144.68
 Challenger EDGE LOCK passe en premier pour la coupe des profiles et des tubes, quelle que soit la matiere, des que la dimension de lame et une denture adaptee existent en EDGE LOCK (et si la lame n'est pas deconseillee pour la matiere).
