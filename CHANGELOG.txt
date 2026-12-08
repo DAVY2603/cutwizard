@@ -1,3 +1,6 @@
+KENI CutWizard - v144.74
+Menu Matiere : permutation des categories 'Acier de construction' et 'Acier Non allie (Traitement Thermique)' (les matieres suivent leur nouvelle categorie ; priorite Challenger sur profiles rattachee a 'Acier de construction').
+
 KENI CutWizard - v144.73
 Listes Matiere et Nuance : classe ISO affichee avec son code couleur (P bleu, M jaune, K rouge, N vert, S orange, H gris). Matiere : lettres des classes de la categorie. Nuance : groupe ISO complet (ex. P1.1).
 
