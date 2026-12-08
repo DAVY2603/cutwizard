@@ -1,0 +1,4 @@
+KENI CutWizard - v144.58
+Deploiement : copier le contenu de ce dossier a la racine du depot (remplace appweb/, index.html, en/index.html). Supprimer l'ancien appweb/static/js/web/index-701b9ecc....js
+Nouveau : Sciage > Profiles : un clic sur "Poutrelle H/I" ou "Profile U" ouvre une fenetre : saisie manuelle (en premier) ou type de profile (HEA, HEB, IPE, IPN / UPN, UPE), puis choix de la dimension.
+Lames Challenger prioritaires pour Profiles en Acier de construction non allie (v144.57).
