@@ -1,3 +1,9 @@
+KENI CutWizard - v144.73
+Listes Matiere et Nuance : classe ISO affichee avec son code couleur (P bleu, M jaune, K rouge, N vert, S orange, H gris). Matiere : lettres des classes de la categorie. Nuance : groupe ISO complet (ex. P1.1).
+
+KENI CutWizard - v144.72
+Menu deroulant Matiere : 'Acier de construction non allie' renomme 'Acier Non allie (Traitement Thermique)'.
+
 KENI CutWizard - v144.71
 Logo Challenger EDGE LOCK ajoute sur les cartes de resultats (version noir/blanc inversee pour fond blanc).
 
