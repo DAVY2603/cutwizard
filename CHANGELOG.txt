@@ -1,3 +1,8 @@
+v144.82 - Nouvel utilitaire "Mesurer le pas avec une photo" (etape "ma propre lame", sous le champ denture).
+  Photo (camera ou fichier) de la lame, lignes de repere dos/pointe des dents, la largeur de lame sert d'echelle,
+  2 reperes de dents + nombre d'espaces -> TPI calcule et denture la plus proche proposee (remplit le champ).
+  Fichier JS : index-eccfcdb894e06ed6ab371dbfa5ca0f70.js (remplace index-8f2d6992544e5251188e568cdf80e48a.js)
+
 KENI CutWizard - v144.81
 Favicon et icones appli : monogramme CW avec trait de coupe oblique (comme le logo) et bande a dents de scie verte en bas.
 
