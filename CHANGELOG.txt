@@ -1,3 +1,8 @@
+v144.83 - Mesure du pas par photo : comptage des dents. Le client cadre la lame entre les reperes de largeur,
+  puis touche la pointe de chaque dent ; le pas moyen est calcule (plus de saisie du nombre d'espaces).
+  3 dentures proposees + mention "estimation indicative".
+  Fichier JS : index-a1a3f4658f919482dada3c7a331755b8.js (remplace index-eccfcdb894e06ed6ab371dbfa5ca0f70.js)
+
 v144.82 - Nouvel utilitaire "Mesurer le pas avec une photo" (etape "ma propre lame", sous le champ denture).
   Photo (camera ou fichier) de la lame, lignes de repere dos/pointe des dents, la largeur de lame sert d'echelle,
   2 reperes de dents + nombre d'espaces -> TPI calcule et denture la plus proche proposee (remplit le champ).
