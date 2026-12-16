@@ -1,3 +1,6 @@
+v144.87 - Mesure du pas par photo : encadre "Pour une mesure fiable" (paysage, appareil parallele a la lame, au moins 8 dents, fond uni/eclairage) + rappel sur l'ecran camera.
+  Fichier JS : index-87491f5fb34fdf8df59e7ec5d926b8f7.js (remplace index-1ec67e3c4f9f73214e0da83516740bfc.js)
+
 v144.86 - Logo CutWizard : "BY KENI" integre au logo (a droite, sur le trait vert) ; sous les pictos : uniquement "CUTTING TOOLS FACTORY".
   Fichier JS : index-1ec67e3c4f9f73214e0da83516740bfc.js (remplace index-de35d0b91ba1ef6a3a6b662db6560c02.js)
 
