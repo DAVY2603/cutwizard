@@ -1,3 +1,11 @@
+v144.89 - Denture sous le bandeau redessinee d'apres une vraie lame : grandes gorges rondes, pointes fines legerement crochues.
+  Fichier JS : index-adbc1652d98a45cadae160dbfa5df95d.js (remplace index-af2911b7b5f54c2ba66533c3f6fae67d.js)
+
+v144.88 - Mesure du pas par photo : reperes de cadrage ecartes (le cadre se remplit avec la lame, on n'a plus a s'eloigner),
+  commandes camera (zoom, flash, changement de camera quand le telephone les permet), bouton "Appareil photo du telephone"
+  (application photo native : zoom, flash, mise au point) et "Choisir une photo existante" (galerie).
+  Fichier JS : index-af2911b7b5f54c2ba66533c3f6fae67d.js (remplace index-87491f5fb34fdf8df59e7ec5d926b8f7.js)
+
 v144.87 - Mesure du pas par photo : encadre "Pour une mesure fiable" (paysage, appareil parallele a la lame, au moins 8 dents, fond uni/eclairage) + rappel sur l'ecran camera.
   Fichier JS : index-87491f5fb34fdf8df59e7ec5d926b8f7.js (remplace index-1ec67e3c4f9f73214e0da83516740bfc.js)
 
