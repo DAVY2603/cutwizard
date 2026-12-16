@@ -1,3 +1,9 @@
+v144.86 - Logo CutWizard : "BY KENI" integre au logo (a droite, sur le trait vert) ; sous les pictos : uniquement "CUTTING TOOLS FACTORY".
+  Fichier JS : index-1ec67e3c4f9f73214e0da83516740bfc.js (remplace index-de35d0b91ba1ef6a3a6b662db6560c02.js)
+
+v144.85 - Denture sous le bandeau du haut redessinee : dents de lame de scie a ruban (face quasi verticale, gorge arrondie, dos incline).
+  Fichier JS : index-de35d0b91ba1ef6a3a6b662db6560c02.js (remplace index-7b7bc07e2695a939be57ef3d13f39439.js)
+
 v144.84 - L'utilitaire de mesure du pas par photo est accessible directement depuis le menu "Que souhaitez-vous faire ?"
   (carte "Je ne connais pas la denture de ma lame"), avec saisie de la largeur de lame. Le bouton reste aussi dans "J'ai deja une lame".
   Fichier JS : index-7b7bc07e2695a939be57ef3d13f39439.js (remplace index-a1a3f4658f919482dada3c7a331755b8.js)
