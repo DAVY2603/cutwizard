@@ -1,3 +1,7 @@
+v144.84 - L'utilitaire de mesure du pas par photo est accessible directement depuis le menu "Que souhaitez-vous faire ?"
+  (carte "Je ne connais pas la denture de ma lame"), avec saisie de la largeur de lame. Le bouton reste aussi dans "J'ai deja une lame".
+  Fichier JS : index-7b7bc07e2695a939be57ef3d13f39439.js (remplace index-a1a3f4658f919482dada3c7a331755b8.js)
+
 v144.83 - Mesure du pas par photo : comptage des dents. Le client cadre la lame entre les reperes de largeur,
   puis touche la pointe de chaque dent ; le pas moyen est calcule (plus de saisie du nombre d'espaces).
   3 dentures proposees + mention "estimation indicative".
