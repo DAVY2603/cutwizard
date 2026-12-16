@@ -1,3 +1,8 @@
+v144.90 - Mesure du pas par photo : ecran camera plein ecran (bouton photo toujours visible, sans scroll),
+  detection automatique des dents (dos de lame, pointes, comptage), accrochage des reperes manuels sur la pointe la plus proche,
+  indication "denture variable probable".
+  Fichier JS : index-c5f532f83861e6a69fa519069558ed35.js (remplace index-adbc1652d98a45cadae160dbfa5df95d.js)
+
 v144.89 - Denture sous le bandeau redessinee d'apres une vraie lame : grandes gorges rondes, pointes fines legerement crochues.
   Fichier JS : index-adbc1652d98a45cadae160dbfa5df95d.js (remplace index-af2911b7b5f54c2ba66533c3f6fae67d.js)
 
